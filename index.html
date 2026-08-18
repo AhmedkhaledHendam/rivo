@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الكتب والمنتجات الرقمية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+
+    <div id="login-overlay" class="login-modal">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fa-solid fa-lock"></i>
+                <h2>تسجيل دخول الأدمن</h2>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+                <div class="input-group">
+                    <label>كلمة السر</label>
+                    <input type="password" id="password" placeholder="1234" required>
+                </div>
+                <button type="submit" class="btn-primary">دخول لوحة التحكم</button>
+                <button type="button" class="btn-link" onclick="closeLogin()">إلغاء والعودة للمتجر</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <h2>مكتبتي</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active" onclick="showPage('store')"><i class="fa-solid fa-store"></i> المتجر الرئيسي</a>
+                <a href="#" id="admin-menu-btn" class="hidden" onclick="showPage('admin')"><i class="fa-solid fa-plus-circle"></i> إضافة منتج / كتاب</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="auth-btn" onclick="openLogin()"><i class="fa-solid fa-right-to-bracket"></i> تسجيل دخول الأدمن</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" onkeyup="searchProducts()" placeholder="ابحث عن كتاب أو منتج...">
+                </div>
+                <div class="user-info" id="user-badge">
+                    <span>وضع الزائر</span>
+                </div>
+            </header>
+
+            <section id="store-page" class="page-section">
+                <div class="section-header">
+                    <h2>جميع الكتب والمنتجات</h2>
+                </div>
+                <div id="products-grid" class="products-grid">
+                    </div>
+            </section>
+
+            <section id="admin-page" class="page-section hidden">
+                <div class="admin-card">
+                    <h2><i class="fa-solid fa-file-circle-plus"></i> إضافة كتاب أو منتج جديد</h2>
+                    <form id="product-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>اسم المنتج / الكتاب</label>
+                                <input type="text" id="title" placeholder="أدخل العنوان هنا" required>
+                            </div>
+                            <div class="input-group">
+                                <label>السعر (ج.م)</label>
+                                <input type="number" id="price" placeholder="مثال: 150" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>وصف المنتج</label>
+                            <textarea id="description" rows="3" placeholder="وصف قصير توضيحي للمنتج..."></textarea>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="is-book" onchange="toggleBookInputs()">
+                            <label for="is-book">هذا المنتج عبارة عن (كتاب PDF يتضمن معاينة)</label>
+                        </div>
+
+                        <div id="book-inputs" class="book-inputs-box hidden">
+                            <div class="input-group">
+                                <label>رابط ملف الـ PDF (رابط مباشر)</label>
+                                <input type="url" id="pdf-url" placeholder="https://example.com/book.pdf">
+                            </div>
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <label>من صفحة رقم</label>
+                                    <input type="number" id="start-page" value="1" min="1">
+                                </div>
+                                <div class="input-group">
+                                    <label>إلى صفحة رقم</label>
+                                    <input type="number" id="end-page" value="5" min="1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-success"><i class="fa-solid fa-save"></i> حفظ ونشر المنتج</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="pdf-modal" class="modal hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-title">معاينة الكتاب</h3>
+                <button class="close-btn" onclick="closePdfModal()">&times;</button>
+            </div>
+            <div id="pdf-viewer-container" class="pdf-viewer">
+                </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
